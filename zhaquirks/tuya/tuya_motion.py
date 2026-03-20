@@ -1612,3 +1612,50 @@ base_tuya_motion = (
     .skip_configuration()
     .add_to_registry()
 )
+
+
+class IhsenoPirSensitivity(t.enum8):
+    """iHseno PIR sensitivity."""
+
+    Low = 0x00
+    Middle = 0x01
+    High = 0x02
+
+
+class IhsenoDetectionDelay(t.enum8):
+    """iHseno detection delay time."""
+
+    Delay_15s = 0x00
+    Delay_30s = 0x01
+    Delay_60s = 0x02
+
+
+# iHseno Human Presence Sensor _TZE284_debczeci
+(
+    TuyaQuirkBuilder("_TZE284_debczeci", "TS0601")
+    .tuya_binary_sensor(
+        dp_id=1,
+        attribute_name="occupancy",
+        device_class=BinarySensorDeviceClass.OCCUPANCY,
+        fallback_name="Occupancy",
+    )
+    .tuya_battery(dp_id=4)
+    .tuya_enum(
+        dp_id=9,
+        attribute_name="pir_sensitivity",
+        enum_class=IhsenoPirSensitivity,
+        entity_type=EntityType.CONFIG,
+        translation_key="pir_sensitivity",
+        fallback_name="PIR sensitivity",
+    )
+    .tuya_enum(
+        dp_id=10,
+        attribute_name="detection_delay",
+        enum_class=IhsenoDetectionDelay,
+        entity_type=EntityType.CONFIG,
+        translation_key="detection_delay",
+        fallback_name="Detection delay",
+    )
+    .skip_configuration()
+    .add_to_registry()
+)
